@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-m-top_medium">
+        <article class="custom-card slds-m-bottom_medium">
+            <div class="card-header">
+                <h2 class="slds-text-heading_small slds-font-weight_bold">{label.supportTitle}</h2>
+            </div>
+            <div class="card-body">
+                <div class="link-row">
+                    <lightning-icon icon-name="utility:case" size="x-small" class="slds-m-right_small icon-navy"></lightning-icon>
+                    <a href="/support">{label.openTicket}</a>
+                </div>
+                
+            </div>
+        </article>
+
+        <article class="custom-card">
+            <div class="card-header">
+                <h2 class="slds-text-heading_small slds-font-weight_bold">{label.infoTitle}</h2>
+            </div>
+            <div class="card-body">
+                <div class="link-row">
+                    <lightning-icon icon-name="utility:user" size="x-small" class="slds-m-right_small icon-navy"></lightning-icon>
+                    <a href="/current-user-profile">{label.updateProfile}</a>
+                </div>
+                
+            </div>
+        </article>
+    </div>
+</template>

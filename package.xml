@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+   <types>
+       <members>*</members> <!-- Retrieves all approval processes -->
+       <name>ApprovalProcess</name>
+   </types>
+   <types>
+       <members>SBQQ__Quote__c</members> <!-- Include related workflows -->
+       <name>Workflow</name>
+   </types>
+   <version>56.0</version>
+</Package>

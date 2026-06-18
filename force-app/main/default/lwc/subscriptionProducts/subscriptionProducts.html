@@ -1,0 +1,64 @@
+<template>
+    <div class="portal-container slds-p-around_large">
+        
+        <div class="page-header slds-m-bottom_xlarge">
+            <div class="slds-media slds-media_center">
+                
+                <div class="slds-media__body">
+                    <h2 class="main-title">{label.title}</h2>
+                    <p class="sub-title">{label.subtitle}</p>
+                </div>
+            </div>
+        </div>
+
+        <template if:false={products}>
+            <div class="spinner-container">
+                <lightning-spinner alternative-text="Chargement des services..." size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={products}>
+            <template if:false={products.length}>
+                <div class="empty-state-card">
+                    <lightning-icon icon-name="utility:info_alt" size="medium" variant="weak" class="slds-m-bottom_small"></lightning-icon>
+                    <p>{label.emptyState}</p>
+                </div>
+            </template>
+
+            <template if:true={products.length}>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={products} for:item="prod">
+                        <div key={prod.Id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_large">
+                            
+                            <article class="custom-product-card">
+                                <div class="card-indicator"></div>
+                                
+                                <div class="card-content">
+                                    <h3 class="product-name slds-truncate" title={prod.Product2.Name}>
+                                        {prod.Product2.Name}
+                                    </h3>
+                                    
+                                    <span class="custom-badge">{label.activeBadge}</span>
+
+                                    <div class="product-details">
+                                        <div class="detail-row">
+                                            <span class="detail-label">{label.allocatedQty}</span>
+                                            <span class="detail-value">{prod.Quantity}</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <span class="detail-label">{label.catalogPrice}</span>
+                                            <span class="detail-value price-tag">{prod.ListPrice} €<span class="price-period">{label.priceUnit}</span></span>
+                                        </div>
+                                    </div>
+                                    
+                                    
+                                </div>
+                            </article>
+
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </template>
+    </div>
+</template>

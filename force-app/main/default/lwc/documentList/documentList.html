@@ -1,0 +1,30 @@
+<template>
+    <div class="slds-p-around_large container-bg">
+        <h1 class="page-title">Documents</h1>
+        
+        <div class="slds-m-top_large">
+            <template for:each={documents} for:item="doc">
+                <div key={doc.id} class="document-card slds-grid slds-grid_vertical-align-center">
+                    <!-- Icône de fichier PDF -->
+                    <div class="icon-container slds-m-right_medium">
+                        <lightning-icon icon-name="doctype:pdf" size="medium"></lightning-icon>
+                    </div>
+                    
+                    <!-- Détails du document -->
+                    <div class="slds-col">
+                        <div class="doc-name">{doc.name}</div>
+                        <div class="doc-meta">{doc.type} • {doc.date} • {doc.size}</div>
+                    </div>
+                    
+                    <!-- Bouton de téléchargement -->
+                    <div class="slds-col_skipped">
+                        <button class="btn-download" onclick={handleDownload} data-id={doc.id}>
+                            <lightning-icon icon-name="utility:download" size="xx-small" class="slds-m-right_xx-small"></lightning-icon>
+                            Télécharger
+                        </button>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

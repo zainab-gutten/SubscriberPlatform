@@ -1,0 +1,56 @@
+.container-bg {
+    background-color: rgb(255, 255, 255);
+    min-height: 100vh;
+    display: flex;
+    justify-content: flex-start;
+    border: 2px solid #333;
+    border-radius: 15px; /* All corners 15px */
+
+}
+
+.form-container {
+    width: 100%;
+    max-width: 600px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1a2b49;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 16px;
+}
+
+.custom-card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+/* Styling the SLDS labels to match the gray uppercase look */
+.custom-input {
+    --sds-c-textarea-sizing-min-height: 120px;
+}
+
+.btn-submit {
+    width: 80%;
+    background-color: #2d5a6b; /* Couleur Teal d'AURA */
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.btn-submit:hover {
+    background-color: #1a3a47;
+}

@@ -1,0 +1,178 @@
+<template>
+    <div class="slds-p-around_large profile-container">
+
+        <!-- En-tête -->
+        <div class="profile-header slds-m-bottom_large">
+            <div class="avatar-wrap slds-m-right_medium">
+                <lightning-icon 
+                    icon-name="standard:user" 
+                    size="large" 
+                    alternative-text="User Avatar">
+                </lightning-icon>
+            </div>
+            <div>
+                <h1 class="profile-title">
+                    {labels.title}
+                </h1>
+                <p class="profile-subtitle">
+                    {labels.subtitle}
+                </p>
+            </div>
+        </div>
+
+        <!-- Card principale -->
+        <div class="profile-card">
+            <h2 class="section-title slds-m-bottom_medium">
+                <lightning-icon 
+                    icon-name="utility:identity" 
+                    size="small" 
+                    class="slds-m-right_small icon-blue">
+                </lightning-icon>
+                {labels.personalInfo}
+            </h2>
+
+            <lightning-record-edit-form 
+                record-id={userId} 
+                object-api-name="User" 
+                onsuccess={handleSuccess}>
+
+                <lightning-messages></lightning-messages>
+                
+                <div class="slds-grid slds-wrap slds-gutters">
+
+                    <div class="slds-col 
+                                slds-size_1-of-1 
+                                slds-medium-size_1-of-2 
+                                slds-m-bottom_small">
+                        <lightning-input-field 
+                            field-name="FirstName" 
+                            class="custom-field">
+                        </lightning-input-field>
+                    </div>
+
+                    <div class="slds-col 
+                                slds-size_1-of-1 
+                                slds-medium-size_1-of-2 
+                                slds-m-bottom_small">
+                        <lightning-input-field 
+                            field-name="LastName" 
+                            class="custom-field">
+                        </lightning-input-field>
+                    </div>
+
+                    <div class="slds-col 
+                                slds-size_1-of-1 
+                                slds-medium-size_1-of-2 
+                                slds-m-bottom_small">
+                        <lightning-input-field 
+                            field-name="Email" 
+                            class="custom-field">
+                        </lightning-input-field>
+                    </div>
+
+                    <div class="slds-col 
+                                slds-size_1-of-1 
+                                slds-medium-size_1-of-2 
+                                slds-m-bottom_small">
+                        <lightning-input-field 
+                            field-name="MobilePhone" 
+                            class="custom-field">
+                        </lightning-input-field>
+                    </div>
+
+                    <div class="slds-col 
+                                slds-size_1-of-1 
+                                slds-m-bottom_small">
+                        <lightning-input 
+                            label="Entreprise"
+                            value={companyName}
+                            disabled
+                            class="custom-field">
+                        </lightning-input>
+                        <small class="field-help">
+                            {labels.companyHelp}
+                        </small>
+                    </div>
+
+                </div>
+
+                <!-- Boutons côte à côte -->
+                <div class="btn-row slds-m-top_medium">
+                    <button 
+                        class="btn-secondary"
+                        onclick={navigateToPasswordReset}
+                        type="button">
+                        <lightning-icon
+                            icon-name="utility:lock"
+                            size="x-small"
+                            class="slds-m-right_x-small">
+                        </lightning-icon>
+                        {labels.changePassword}
+                    </button>
+                    <lightning-button 
+                        type="submit" 
+                        label={labels.save}
+                        variant="brand" 
+                        class="btn-inetum">
+                    </lightning-button>
+                </div>
+
+            </lightning-record-edit-form>
+        </div>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Popup Succès Enregistrement        -->
+        <!-- ══════════════════════════════════ -->
+        <template if:true={showSavePopup}>
+            <div class="custom-modal-backdrop" 
+                 onclick={closePopup}>
+                <div class="custom-modal-box success-border"
+                     onclick={stopPropagation}>
+                    <div class="modal-body">
+                        <lightning-icon
+                            icon-name="utility:success"
+                            size="medium"
+                            class="slds-m-bottom_small">
+                        </lightning-icon>
+                        <p class="modal-text">
+                            {labels.successMsg}
+                        </p>
+                    </div>
+                    <button 
+                        class="btn-modal-close success-btn"
+                        onclick={closePopup}>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </template>
+
+        <!-- ══════════════════════════════════ -->
+        <!-- Popup Email Reset                  -->
+        <!-- ══════════════════════════════════ -->
+        <template if:true={showResetPopup}>
+            <div class="custom-modal-backdrop"
+                 onclick={closePopup}>
+                <div class="custom-modal-box info-border"
+                     onclick={stopPropagation}>
+                    <div class="modal-body">
+                        <lightning-icon
+                            icon-name="utility:email"
+                            size="medium"
+                            class="slds-m-bottom_small">
+                        </lightning-icon>
+                        <p class="modal-text">
+                            {labels.resetSent}
+                        </p>
+                    </div>
+                    <button 
+                        class="btn-modal-close info-btn"
+                        onclick={closePopup}>
+                        OK
+                    </button>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

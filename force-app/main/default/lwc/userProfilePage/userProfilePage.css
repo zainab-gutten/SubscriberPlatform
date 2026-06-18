@@ -1,0 +1,279 @@
+:host {
+    display: block;
+}
+
+.profile-container {
+    background-color: #FFFFFF !important;
+    border-radius: 12px;
+}
+
+/* En-tête */
+.profile-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #F1F5F9;
+}
+
+.avatar-wrap {
+    background-color: #1B365D;
+    padding: 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1B365D;
+}
+
+.profile-subtitle {
+    color: #64748B;
+    font-size: 14px;
+}
+
+/* Cartes de contenu */
+.profile-card {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.security-card {
+    background-color: #F8FAFC; /* Léger contraste pour la colonne latérale de sécurité */
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1B365D;
+    display: flex;
+    align-items: center;
+}
+
+.icon-blue {
+    --slds-c-icon-color-foreground-default: #1B365D;
+}
+
+/* Inputs & Formulaire */
+.custom-field {
+    --slds-c-input-color-border: #D0D5DD;
+    --slds-c-input-radius-border: 6px;
+}
+
+.field-help {
+    color: #94A3B8;
+    font-size: 11px;
+    display: block;
+    margin-top: 4px;
+}
+
+/* Boutons */
+.btn-inetum {
+    --slds-c-button-brand-background: #1B365D;
+    --slds-c-button-brand-border-color: #1B365D;
+}
+
+.btn-action-secondary {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    color: #334155;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-action-secondary:hover {
+    background-color: #F1F5F9;
+    border-color: #1B365D;
+    color: #1B365D;
+}
+
+/* Statut MFA */
+.status-badge {
+    background-color: #DCFCE7;
+    color: #166534;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.dot-green {
+    width: 8px;
+    height: 8px;
+    background-color: #22C55E;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.security-desc {
+    font-size: 12px;
+    color: #64748B;
+    line-height: 1.4;
+}
+
+.reset-success {
+    background: #E1F5EE;
+    color: #0F6E56;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+}
+.btn-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    border: 1.5px solid #052460;
+    color: #052460;
+    border-radius: 7px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    background: #EEF2FA;
+}
+
+.msg-success {
+    background: #E1F5EE;
+    color: #0F6E56;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.msg-info {
+    background: #EEF2FA;
+    color: #052460;
+    padding: 10px 18px;     /* Légèrement ajusté pour un meilleur équilibre */
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    
+    /* Permet au fond bleu de s'adapter au texte et non à tout l'écran */
+    display: inline-flex;   
+    align-items: center;    /* Aligne l'icône et le texte verticalement */
+    gap: 8px;               /* Espace propre entre l'icône et le texte */
+    
+    /* Centre le bloc au milieu de la page */
+    margin: 15px auto;      
+}
+
+
+
+
+/* Arrière-plan de la pop-up (couvre tout l'écran) */
+.custom-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(11, 28, 61, 0.4); /* Teinte sombre pro */
+    backdrop-filter: blur(2px);        /* Effet de flou moderne en arrière-plan */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;                     /* S'assure de passer devant le header/footer du site */
+    animation: fadeIn 0.2s ease-out;
+}
+
+/* Boîte de la pop-up */
+.custom-modal-box {
+    background: #FFFFFF;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 320px;
+    max-width: 450px;
+    animation: scaleUp 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Variations de bordures subtiles selon le message */
+.success-border { border-top: 4px solid #2e7d32; }
+.info-border { border-top: 4px solid #052460; }
+
+/* Alignement icône + texte */
+.modal-body {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.modal-text {
+    color: #052460;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Bouton de fermeture à l'intérieur de la pop-up */
+.btn-modal-close {
+    border: none;
+    padding: 8px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.success-btn {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+.success-btn:hover { background-color: #c8e6c9; }
+
+.info-btn {
+    background-color: #EEF2FA;
+    color: #052460;
+}
+.info-btn:hover { background-color: #dbe4f5; }
+
+/* Animations fluides */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes scaleUp {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

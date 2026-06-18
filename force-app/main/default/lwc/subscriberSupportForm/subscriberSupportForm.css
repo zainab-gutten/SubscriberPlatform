@@ -1,0 +1,126 @@
+/* Conteneur principal du formulaire */
+.form-container {
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 2rem auto;
+    border: 1px solid #e5e7eb;
+}
+
+/* Titre du formulaire */
+.form-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid #0064d2; /* Couleur Inetum/Salesforce */
+    padding-bottom: 0.75rem;
+}
+
+/* Espacement entre les champs */
+.form-field {
+    margin-bottom: 1.5rem;
+}
+
+/* Personnalisation esthétique du groupe de cases à cocher (Group Checkbox) */
+.product-selection-box {
+    background-color: #f8fafc;
+    padding: 1.25rem;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e1;
+}
+
+/* Alignement et design de la section des boutons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Style personnalisé pour les boutons natifs si nécessaire */
+.submit-btn {
+    --slds-c-button-brand-background: #0064d2;
+    --slds-c-button-brand-color-background-hover: #004b9e;
+    font-weight: 600;
+}
+
+/* Alignement centré global sur la page du portail */
+.form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 2rem 1rem;
+}
+
+/* Boîtier principal du formulaire (Style épuré Inetum Maroc / Salesforce) */
+.form-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 900px; /* Largeur optimale pour un confort de lecture */
+    padding: 2.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e5e7eb;
+}
+
+/* En-tête avec alignement flexible */
+.form-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.form-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+/* Corps du formulaire et champs */
+.form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.form-field {
+    width: 100%;
+}
+
+/* Forcer l'étalement complet des entrées Lightning */
+.form-field lightning-combobox,
+.form-field lightning-textarea {
+    width: 100%;
+    --slds-c-textarea-color-border: #cbd5e1;
+    --slds-c-input-color-border: #cbd5e1;
+}
+
+/* Optimisation de la boîte de sélection double pour qu'elle s'intègre harmonieusement */
+.full-width-listbox {
+    --slds-c-listbox-item-color-background-selected: #e0f2fe;
+}
+
+/* Zone des boutons */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* Bouton principal aux couleurs de la marque */
+.submit-btn {
+    --slds-c-button-brand-background: #0064d2;
+    --slds-c-button-brand-border: #0064d2;
+    --slds-c-button-brand-background-hover: #004b9e;
+    --slds-c-button-brand-border-hover: #004b9e;
+    font-weight: 600;
+}

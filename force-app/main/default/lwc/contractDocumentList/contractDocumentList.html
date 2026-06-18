@@ -1,0 +1,158 @@
+<template>
+    <div class="doc-container">
+ 
+        <!-- ── Page Header ── -->
+        <div class="doc-page-header">
+            <div class="doc-page-icon">
+                <lightning-icon
+                    icon-name="utility:file"
+                    size="small"
+                    alternative-text="Documents">
+                </lightning-icon>
+            </div>
+            <div>
+                <h1 class="doc-page-title">
+                    {labels.pageTitle}
+                </h1>
+                <p class="doc-page-subtitle">
+                    {labels.pageSubtitle}
+                </p>
+            </div>
+        </div>
+ 
+        <!-- ── Loading ── -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner
+                    alternative-text="Chargement"
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+ 
+        <!-- ── Contract List ── -->
+        <template if:true={hasContracts}>
+            <template for:each={contractList}
+                      for:item="contract">
+                <div key={contract.contractId}
+                     class="contract-card">
+ 
+                    <!-- Contract Header -->
+                    <div class="contract-header">
+                        <div class="contract-left">
+                            <div class="contract-icon-wrap">
+                                <lightning-icon
+                                    icon-name="utility:contract"
+                                    size="x-small"
+                                    alternative-text="Contrat">
+                                </lightning-icon>
+                            </div>
+                            <div>
+                                <p class="contract-number">
+                                    {labels.contractLabel} 
+                                    {contract.contractNumber}
+                                </p>
+                                <p class="contract-dates">
+                                    {contract.startDate} 
+                                    — 
+                                    {contract.endDate}
+                                </p>
+                            </div>
+                        </div>
+                        <span class="contract-badge">
+                            {contract.status}
+                        </span>
+                    </div>
+ 
+                    <!-- Document -->
+                    <div class="doc-list">
+                        <template if:true={contract.hasDoc}>
+                            <div class="doc-item">
+                                <div class="doc-item-left">
+                                    <div class="doc-item-icon">
+                                        <lightning-icon
+                                            icon-name="doctype:pdf"
+                                            size="small"
+                                            alternative-text="PDF">
+                                        </lightning-icon>
+                                    </div>
+                                    <div class="doc-item-info">
+                                        <p class="doc-item-title">
+                                            {labels.docTitle}
+                                        </p>
+                                        <p class="doc-item-type">
+                                            PDF
+                                        </p>
+                                    </div>
+                                </div>
+                                <a href={contract.documentUrl}
+                                   target="_blank"
+                                   class="btn-download">
+                                    <lightning-icon
+                                        icon-name="utility:download"
+                                        size="xx-small"
+                                        alternative-text="Télécharger">
+                                    </lightning-icon>
+                                    {labels.downloadBtn}
+                                </a>
+                            </div>
+                        </template>
+ 
+                        <template if:false={contract.hasDoc}>
+                            <div class="no-doc-row">
+                                <lightning-icon
+                                    icon-name="utility:info"
+                                    size="x-small"
+                                    alternative-text="Info">
+                                </lightning-icon>
+                                <p class="no-doc-text">
+                                    {labels.noDoc}
+                                </p>
+                            </div>
+                        </template>
+                    </div>
+ 
+                </div>
+            </template>
+        </template>
+ 
+        <!-- ── Empty State ── -->
+        <template if:true={isEmpty}>
+            <div class="state-container">
+                <div class="state-icon">
+                    <lightning-icon
+                        icon-name="utility:open_folder"
+                        size="large"
+                        alternative-text="Vide">
+                    </lightning-icon>
+                </div>
+                <p class="state-title">
+                    {labels.emptyTitle}
+                </p>
+                <p class="state-subtitle">
+                    {labels.emptySubtitle}
+                </p>
+            </div>
+        </template>
+ 
+        <!-- ── Error State ── -->
+        <template if:true={hasError}>
+            <div class="state-container state-error">
+                <div class="state-icon">
+                    <lightning-icon
+                        icon-name="utility:error"
+                        size="large"
+                        alternative-text="Erreur">
+                    </lightning-icon>
+                </div>
+                <p class="state-title">
+                    {labels.errorTitle}
+                </p>
+                <p class="state-subtitle">
+                    {labels.errorSubtitle}
+                </p>
+            </div>
+        </template>
+ 
+    </div>
+</template>

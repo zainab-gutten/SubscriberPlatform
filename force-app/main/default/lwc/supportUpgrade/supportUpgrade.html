@@ -1,0 +1,45 @@
+<template>
+    <div class="slds-p-around_large container-bg">
+        <div class="form-container">
+            <h1 class="page-title">Support / Upgrade</h1>
+            <p class="subtitle slds-m-bottom_large">Notre équipe reviendra vers vous très prochainement.</p>
+
+            <article class="custom-card">
+                <div class="slds-p-around_medium">
+                    <!-- Type de Demande -->
+                    <lightning-combobox
+                        name="requestType"
+                        label="TYPE DE DEMANDE"
+                        value={requestType}
+                        options={typeOptions}
+                        onchange={handleChange}
+                        class="custom-input">
+                    </lightning-combobox>
+
+                    <!-- Produit ou Service -->
+                    <lightning-combobox
+                        name="product"
+                        label="PRODUIT OU SERVICE"
+                        value={selectedProduct}
+                        options={productOptions}
+                        onchange={handleChange}
+                        class="custom-input slds-m-top_medium">
+                    </lightning-combobox>
+
+                    <!-- Message -->
+                    <lightning-textarea 
+                        name="message" 
+                        label="MESSAGE" 
+                        placeholder="..." 
+                        class="custom-input slds-m-top_medium">
+                    </lightning-textarea>
+
+                    <!-- Bouton Envoyer -->
+                    <button class="btn-submit slds-m-top_large" onclick={handleSubmit}>
+                        Envoyer la demande
+                    </button>
+                </div>
+            </article>
+        </div>
+    </div>
+</template>

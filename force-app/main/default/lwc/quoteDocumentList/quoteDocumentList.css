@@ -1,0 +1,90 @@
+/* quoteDocumentList.css */
+.doc-container {
+    padding: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.doc-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #0f2744;
+    margin-bottom: 1rem;
+}
+
+.doc-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    background: #fff;
+}
+
+.doc-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.doc-icon {
+    font-size: 24px;
+}
+
+.doc-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #0f2744;
+    margin: 0;
+}
+
+.doc-quote {
+    font-size: 12px;
+    color: #185FA5;
+    margin: 2px 0 0;
+}
+
+.doc-date {
+    font-size: 12px;
+    color: #888;
+    margin: 2px 0 0;
+}
+
+.doc-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-download {
+    padding: 6px 14px;
+    background: #0f2744;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.btn-print {
+    padding: 6px 14px;
+    background: #fff;
+    color: #0f2744;
+    border: 1px solid #0f2744;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.doc-loading,
+.doc-empty,
+.doc-error {
+    padding: 1rem;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.doc-error {
+    color: #e24b4a;
+}

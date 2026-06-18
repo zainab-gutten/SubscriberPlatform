@@ -1,0 +1,55 @@
+<template>
+    <div class="form-wrapper">
+        <div class="form-container">
+            <div class="form-header">
+                
+                
+                <h2 class="form-title">{labels.title}</h2>
+            </div>
+            
+            <div class="form-body">
+                <div class="form-field">
+                    <lightning-combobox 
+                        name="requestType" 
+                        label={labels.requestType} value={requestType} 
+                        placeholder={labels.selectType} options={typeOptions} 
+                        onchange={handleTypeChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <div class="form-field full-width-listbox">
+                    <lightning-dual-listbox 
+                        name="products"
+                        label={labels.productService} source-label={labels.sourceProducts} selected-label={labels.selectedProducts} options={productOptions}
+                        value={selectedProducts}
+                        onchange={handleProductChange}
+                        placeholder={labels.selectType} required>
+                    </lightning-dual-listbox>
+                </div>
+
+                <div class="form-field">
+                    <lightning-textarea 
+                        label={labels.messageDesc} value={userMessage} 
+                        onchange={handleMessageChange}
+                        placeholder={labels.placeholderMsg} rows="5"
+                        required>
+                    </lightning-textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <lightning-button 
+                    label={labels.btnCancel} variant="neutral" 
+                    onclick={handleCancel}
+                    class="slds-m-right_small">
+                </lightning-button>
+                <lightning-button 
+                    label={labels.btnSubmit} variant="brand" 
+                    onclick={handleSubmit}
+                    class="submit-btn">
+                </lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

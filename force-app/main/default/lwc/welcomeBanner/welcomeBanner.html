@@ -1,0 +1,16 @@
+<template>
+    <div class="banner-container slds-text-align_center slds-p-vertical_xx-large">
+        <h1 class="brand-title">Libertine</h1>
+        <p class="welcome-text">{welcomeMessage}</p>
+        
+        <div class="region-badge slds-m-top_medium">
+            <lightning-icon 
+                icon-name="utility:world" 
+                size="xx-small" 
+                variant="inverse" 
+                class="slds-m-right_xx-small">
+            </lightning-icon>
+            <span class="region-text">Client Région: {userRegion}</span>
+        </div>
+    </div>
+</template>

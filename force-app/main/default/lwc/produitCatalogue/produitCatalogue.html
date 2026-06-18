@@ -1,0 +1,150 @@
+<template>
+    <div class="slds-p-around_large container-bg">
+        <h1 class="page-title">{labels.title}</h1>
+        <p class="subtitle">{labels.subtitle}</p>
+
+        <div class="slds-grid slds-wrap slds-gutters slds-m-top_large">
+            <template for:each={plans} for:item="plan">
+                <div key={plan.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <article class="product-card slds-grid slds-grid_vertical">
+                        <div>
+                            <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                <h2 class="plan-name">{plan.name}</h2>
+                                <template lwc:if={plan.isCurrent}>
+                                    <span class="badge-current">{labels.currentPlan}</span>
+                                </template>
+                            </div>
+
+                            <p class="plan-desc slds-m-bottom_medium">{plan.desc}</p>
+
+                            <template lwc:if={plan.hasOptions}>
+                                <div class="slds-m-bottom_medium">
+                                    <button class="slds-button slds-button_neutral button-details" data-id={plan.id} data-name={plan.name} onclick={toggleDetails}>
+                                        <template lwc:if={plan.showDetails}>
+                                            {labels.hideOptions}
+                                        </template>
+                                        <template lwc:else>
+                                            {labels.showOptions}
+                                        </template>
+                                    </button>
+                                </div>
+                            </template>
+
+                            <template lwc:if={plan.showDetails}>
+                                <div class="options-container slds-m-bottom_large animation-fade">
+                                    <h4 class="options-title">{labels.optionsTitle}</h4>
+                                    <ul class="options-list">
+                                        <template for:each={plan.options} for:item="opt">
+                                            <li key={opt.id} class="option-item slds-grid slds-grid_align-spread slds-p-vertical_x-small">
+                                                <div class="slds-grid slds-grid_vertical-align-center">
+                                                    <lightning-icon icon-name="utility:check" size="xx-small" class="option-icon slds-m-right_x-small"></lightning-icon>
+                                                    <span class="option-name">{opt.name}</span>
+                                                </div>
+                                                <template lwc:if={opt.isRequired}>
+                                                    <span class="badge-required">{labels.required}</span>
+                                                </template>
+                                            </li>
+                                        </template>
+                                    </ul>
+                                </div>
+                            </template>
+                        </div>
+
+                        <div class="slds-m-top_auto">
+                            <button class={plan.btnClass} disabled={plan.disabled} data-name={plan.name} onclick={handlePlanRequest}>
+                                {plan.btnLabel}
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </template>
+        </div>
+
+        <!-- Section de la Modal de Demande -->
+        <template lwc:if={showFlowModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container modal-custom">
+
+                    <header class="modal-header-custom">
+                        <button class="modal-close-btn" onclick={closeFlowModal}>
+                            <lightning-icon icon-name="utility:close" size="x-small"></lightning-icon>
+                        </button>
+                        <div class="modal-header-icon-wrap">
+                            <lightning-icon icon-name="utility:product_workspace" size="small" class="modal-icon"></lightning-icon>
+                        </div>
+                        <!-- En-tête traduit -->
+                        <h2 class="modal-title">{labels.modalHeader}</h2>
+                        <span class="modal-plan-chip">{selectedPlanName}</span>
+                    </header>
+
+                    <div class="slds-modal__content modal-body-custom">
+                        <div class="plan-summary-card">
+                            <lightning-icon icon-name="utility:check_circle" size="small" class="plan-summary-icon"></lightning-icon>
+                            <div>
+                                <!-- Résumé traduit -->
+                                <p class="plan-summary-label">{labels.planSummary}</p>
+                                <p class="plan-summary-name">{selectedPlanName}</p>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">
+                                <lightning-icon icon-name="utility:chat" size="xx-small" class="field-icon"></lightning-icon>
+                                <!-- Libellé message traduit -->
+                                {labels.yourMessage}
+                            </label>
+                            <textarea
+                                class="form-textarea"
+                                onchange={handleMessageChange}
+                                rows="4"></textarea>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label">
+                                <lightning-icon icon-name="utility:currency" size="xx-small" class="field-icon"></lightning-icon>
+                                <!-- Libellé devise traduit -->
+                                {labels.currency}
+                            </label>
+                            <div class="select-wrapper">
+                                <select class="form-select" onchange={handleCurrencyChange}>
+                                    <!-- Options traduites -->
+                                    <option value="">{labels.selectCurrency}</option>
+                                    <option value="EUR">EUR — Euro</option>
+                                    <option value="USD">USD — Dollar américain</option>
+                                    <option value="MAD">MAD — Dirham marocain</option>
+                                </select>
+                                <lightning-icon icon-name="utility:chevrondown" size="xx-small" class="select-arrow"></lightning-icon>
+                            </div>
+                        </div>
+                    </div>
+
+                    <footer class="slds-modal__footer modal-footer-custom">
+                        <button class="btn-modal-cancel" onclick={closeFlowModal}>Annuler</button>
+                        <button class="btn-modal-submit" disabled={isSubmitting} onclick={handleSubmitRequest}>
+                            <template lwc:if={isSubmitting}>Envoi en cours...</template>
+                            <template lwc:else>Envoyer la demande</template>
+                        </button>
+                    </footer>
+
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+
+        <h3 class="section-title slds-m-top_xx-large">{labels.addonsTitle}</h3>
+        <div class="slds-grid slds-wrap slds-gutters slds-m-top_medium">
+            <template for:each={addonModules} for:item="addon">
+                <div key={addon.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-m-bottom_medium">
+                    <div class="addon-card">
+                        <lightning-icon icon-name={addon.icon} size="small" class="addon-icon"></lightning-icon>
+                        <div class="addon-content">
+                            <span class="addon-name">{addon.name}</span>
+                            <span class="addon-sub">{labels.addonsSub}</span>
+                            <a href="#" class="addon-link" data-name={addon.name} onclick={handlePlanRequest}>{labels.requestBtn}</a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

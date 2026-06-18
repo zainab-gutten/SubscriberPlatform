@@ -1,0 +1,266 @@
+:host {
+    display: block;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #FAFCFF;
+}
+
+/* ── Container ── */
+.doc-container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* ── Page Header ── */
+.doc-page-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #E4E9F2;
+}
+
+.doc-page-icon {
+    background: #052460;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(5, 36, 96, 0.15);
+    --slds-c-icon-color-foreground-default: #FFFFFF;
+}
+
+.doc-page-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #091E42;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.doc-page-subtitle {
+    font-size: 14px;
+    color: #626F84;
+    margin: 4px 0 0;
+}
+
+/* ── Contract Card ── */
+.contract-card {
+    background: #FFFFFF;
+    border: 1px solid #E3E8F0;
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 4px 12px rgba(9, 30, 66, 0.05);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contract-card:hover {
+    border-color: #C1C9D4;
+    box-shadow: 0 8px 24px rgba(9, 30, 66, 0.08);
+}
+
+/* ── Contract Header ── */
+.contract-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E3E8F0;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.contract-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.contract-icon-wrap {
+    background: #F0F4FC;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    --slds-c-icon-color-foreground-default: #052460;
+}
+
+.contract-number {
+    font-size: 16px;
+    font-weight: 600;
+    color: #091E42;
+    margin: 0;
+}
+
+.contract-dates {
+    font-size: 13px;
+    color: #626F84;
+    margin: 4px 0 0;
+}
+
+.contract-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #E6F4EA;
+    color: #137333;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+/* ── Doc List ── */
+.doc-list {
+    padding: 0 24px;
+    background-color: #FAFBFC;
+}
+
+.doc-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid #ECEFF4;
+    gap: 16px;
+}
+
+.doc-item:last-child {
+    border-bottom: none;
+}
+
+.doc-item-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.doc-item-icon {
+    background: #FFF0F0; /* Teinte légère rouge pour rappeler le PDF */
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    --slds-c-icon-color-foreground-default: #E02424;
+}
+
+.doc-item-info {
+    min-width: 0;
+}
+
+.doc-item-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #172B4D;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.doc-item-type {
+    font-size: 12px;
+    color: #7A869A;
+    margin: 3px 0 0;
+}
+
+/* ── Download Button (Modern Outline style) ── */
+.btn-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    color: #052460;
+    border: 1px solid #D2DCEB;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    --slds-c-icon-color-foreground-default: #052460;
+}
+
+.btn-download:hover {
+    background: #052460;
+    color: #FFFFFF;
+    border-color: #052460;
+    --slds-c-icon-color-foreground-default: #FFFFFF;
+}
+
+.btn-download:active {
+    transform: scale(0.98);
+}
+
+/* ── No Document ── */
+.no-doc-row {
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #7A869A;
+}
+
+.no-doc-text {
+    font-size: 13px;
+    color: #7A869A;
+    margin: 0;
+}
+
+/* ── States ── */
+.state-container {
+    text-align: center;
+    padding: 4rem 1.5rem;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1px dashed #E3E8F0;
+}
+
+.state-icon {
+    margin-bottom: 1.2rem;
+    --slds-c-icon-color-foreground-default: #A5ADBA;
+}
+
+.state-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #172B4D;
+    margin: 0 0 8px;
+}
+
+.state-subtitle {
+    font-size: 14px;
+    color: #7A869A;
+    margin: 0;
+}
+
+.state-error {
+    border-color: #FFEBEB;
+    background: #FFFBFA;
+}
+
+.state-error .state-title {
+    color: #DE350B;
+}
+
+.state-error .state-icon {
+    --slds-c-icon-color-foreground-default: #DE350B;
+}
+
+/* ── Loading ── */
+.loading-container {
+    display: flex;
+    justify-content: center;
+    padding: 4rem;
+}
